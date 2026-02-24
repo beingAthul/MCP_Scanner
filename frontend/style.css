@@ -1,0 +1,101 @@
+/* Cybersecurity Control Panel Aesthetics */
+:root {
+  --bg-color: #0f1115;
+  --surface-color: #1a1d24;
+  --border-color: #2b303b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  
+  --status-good: #10b981;
+  --status-warn: #f59e0b;
+  --status-bad: #ef4444;
+  --status-info: #3b82f6;
+  
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+/* Base Body Styles */
+.stApp {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, span, p {
+    color: var(--text-main) !important;
+}
+
+/* Monospace for hashes and JSON inside Streamlit pre/code blocks */
+code {
+    color: var(--status-good) !important;
+    background-color: #000000 !important;
+    border: 1px solid #333333;
+    font-family: var(--font-mono) !important;
+}
+
+/* Cards & Containers */
+.css-1r6slb0, .css-12oz5g7 {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.badge-pass { background-color: rgba(16, 185, 129, 0.1); color: var(--status-good); border: 1px solid var(--status-good); }
+.badge-fail { background-color: rgba(239, 68, 68, 0.1); color: var(--status-bad); border: 1px solid var(--status-bad); }
+.badge-warning { background-color: rgba(245, 158, 11, 0.1); color: var(--status-warn); border: 1px solid var(--status-warn); }
+
+/* Buttons */
+.stButton>button {
+    background-color: transparent !important;
+    border: 1px solid var(--text-muted) !important;
+    color: var(--text-main) !important;
+    border-radius: 2px !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.stButton>button:hover {
+    border-color: var(--text-main) !important;
+    background-color: rgba(255,255,255,0.05) !important;
+}
+.stButton.btn-primary>button {
+    border-color: var(--status-info) !important;
+    color: var(--status-info) !important;
+}
+.stButton.btn-primary>button:hover {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+}
+.stButton.btn-approve>button {
+    border-color: var(--status-good) !important;
+    color: var(--status-good) !important;
+}
+
+/* Dataframes */
+.stDataFrame {
+    border: 1px solid var(--border-color);
+}
+
+/* Text area for JSON */
+.stTextArea textarea {
+    font-family: var(--font-mono) !important;
+    background-color: #000000 !important;
+    color: var(--status-good) !important;
+    border: 1px solid var(--border-color) !important;
+}

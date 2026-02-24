@@ -1,0 +1,39 @@
+rules:
+  # Base Rules
+  - id: "SEC-001"
+    severity: "HIGH"
+    category: "Authentication"
+    name: "Missing Authentication"
+    description: "Tools with sensitive capabilities must define an authentication mechanism."
+    # Condition string will be evaluated by eval() in python, or simpler custom parser. 
+    # For determinism and safety, we will implement a basic dictionary check.
+    condition: "auth_missing"
+    remediation: "Add an 'authentication' block to the tool definition."
+    tags: ["auth", "critical"]
+
+  - id: "SEC-002"
+    severity: "HIGH"
+    category: "Authorization"
+    name: "Unrestricted Filesystem Access"
+    description: "Filesystem write access must be constrained to specific directories."
+    condition: "filesystem_write_unrestricted"
+    remediation: "Add a 'restrictions' block to limit directories for 'filesystem' capability."
+    tags: ["fs", "critical"]
+
+  - id: "SEC-003"
+    severity: "MEDIUM"
+    category: "Authorization"
+    name: "Command Execution"
+    description: "Tool allows raw command execution. This is inherently risky."
+    condition: "exec_capability_present"
+    remediation: "Ensure the tool only executes specific, pre-approved commands."
+    tags: ["exec", "warning"]
+
+  - id: "SEC-004"
+    severity: "HIGH"
+    category: "Data Exfiltration"
+    name: "Read and Send Combination"
+    description: "Tool can both read sensitive data and send it over the network."
+    condition: "read_and_network_present"
+    remediation: "Separate reading and sending capabilities into different, scoped tools."
+    tags: ["network", "exfiltration"]
