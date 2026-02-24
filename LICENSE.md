@@ -1,0 +1,1 @@
+Academic / Educational Use Only
